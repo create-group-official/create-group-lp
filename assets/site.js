@@ -167,6 +167,40 @@ if(reduced){
   });
 })();
 
+// CREATE CINEMA の縦動画は、画面に入ったときだけ読み込んで再生する
+// （2026-12-09：開いた瞬間に6本・約44MBを読み込み、WATCH FILM の再生が遅れていた）
+// 再生するかどうかは、いつも「いま画面に入っているか」と「ライトボックスが閉じているか」から決める
+const cgStrip = (function(){
+  const vids = [...document.querySelectorAll('video.tc-lazy')];
+  const inView = new Map();   // 動画 → いま画面（＋200px）に入っているか
+  let held = false;           // ライトボックスが開いている間は true
+  const hasIO = 'IntersectionObserver' in window;
+  function apply(v){
+    if(!held && (!hasIO || inView.get(v))){
+      v.preload = 'auto';
+      v.play().catch(()=>{});
+    }else{
+      v.pause();
+    }
+  }
+  function sync(){ vids.forEach(apply); }
+  if(vids.length){
+    if(hasIO){
+      const obs = new IntersectionObserver((entries)=>{
+        entries.forEach(e => { inView.set(e.target, e.isIntersecting); apply(e.target); });
+      }, {rootMargin: '200px'});
+      vids.forEach(v => obs.observe(v));
+    }else{
+      sync();
+    }
+  }
+  return {
+    vids,
+    hold(){ held = true; sync(); },
+    release(){ held = false; sync(); }
+  };
+})();
+
 // CREATE CINEMA / ヒーローの動画ライトボックス（クリックで音ありフル再生）
 (function(){
   const box = document.getElementById('vlightbox');
@@ -178,8 +212,64 @@ if(reduced){
   const closeBtn = box.querySelector('.vlightbox-close');
   let lastFocus = null;
 
+  // 背景の動画（ヒーロー・CREATE CINEMAの縦動画）は、開いている間は止めて読み込みを打ち切り、見たい映像に回線を回す
+  // （2026-12-09：遅い回線で再生まで30秒超かかっていた）
+  const bgVideos = [...document.querySelectorAll('video')].filter(v => v !== video);
+  const otherBg = bgVideos.filter(v => !cgStrip.vids.includes(v));   // ヒーローなど、スライダー以外
+  const saved = new Map();   // 動画 → {at: 再生位置, autoplay, wasPlaying}
+
+  function abortLoading(v){
+    // いま読み込み中の動画だけ、読み込みそのものを止める（読み込んでいない動画に触ると逆に読み込みが始まる）
+    if(v.networkState !== HTMLMediaElement.NETWORK_LOADING) return;
+    const s = saved.get(v) || {};
+    s.at = v.currentTime || 0;
+    if(v.autoplay){ s.autoplay = true; v.autoplay = false; }   // load() で勝手に再生が始まらないように
+    saved.set(v, s);
+    v.preload = 'none';
+    v.load();
+  }
+  const pendingRestore = new Map();   // 動画 → まだ動いていない位置復元の処理（次に開いたら外す）
+  function cancelRestore(v){
+    const fn = pendingRestore.get(v);
+    if(fn){ v.removeEventListener('loadedmetadata', fn); pendingRestore.delete(v); }
+  }
+  function restorePosition(v, t){
+    cancelRestore(v);
+    if(!t) return;
+    if(v.readyState >= HTMLMediaElement.HAVE_METADATA){ v.currentTime = t; return; }
+    const fn = () => { pendingRestore.delete(v); v.currentTime = t; };
+    pendingRestore.set(v, fn);
+    v.addEventListener('loadedmetadata', fn, {once:true});
+  }
+  function stopBackground(){
+    saved.clear();
+    bgVideos.forEach(cancelRestore);
+    // スライダー以外（ヒーロー）：再生中か、自動再生の準備中（回線が遅くてまだ始まっていない）なら、閉じたあと再開する
+    otherBg.forEach(v => {
+      saved.set(v, {wasPlaying: !v.paused || v.autoplay});
+      v.pause();
+    });
+    cgStrip.hold();   // スライダーは止める（再開は画面に入っているかで決め直す）
+    bgVideos.forEach(abortLoading);
+  }
+  function resumeBackground(){
+    bgVideos.forEach(v => {
+      const s = saved.get(v);
+      if(!s) return;
+      if(s.autoplay) v.autoplay = true;
+      if(s.at !== undefined){ v.preload = cgStrip.vids.includes(v) ? 'none' : 'auto'; restorePosition(v, s.at); }
+    });
+    otherBg.forEach(v => {
+      const s = saved.get(v);
+      if(s && s.wasPlaying){ v.preload = 'auto'; v.play().catch(()=>{}); }
+    });
+    saved.clear();
+    cgStrip.release();   // 画面に入っているスライダー動画だけ再生される
+  }
+
   function open(src, label, trigger){
     lastFocus = trigger;
+    stopBackground();
     video.src = src;
     video.currentTime = 0;
     title.textContent = label || '';
@@ -196,6 +286,7 @@ if(reduced){
     document.body.style.overflow = '';
     video.removeAttribute('src');
     video.load();
+    resumeBackground();
     if(lastFocus) lastFocus.focus();
   }
 
