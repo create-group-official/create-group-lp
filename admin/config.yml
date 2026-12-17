@@ -98,6 +98,8 @@ collections:
               - { label: "店舗写真", name: "photo", widget: "image" }
               - { label: "ロゴ画像", name: "logo", widget: "image" }
               - { label: "ロゴのalt文言", name: "logo_alt", widget: "string" }
+              - { label: "アクセス（店舗一覧に表示）", name: "access", widget: "string", required: false }
+              - { label: "初回のご案内（1行ずつ・店舗一覧に表示）", name: "first_visit", widget: "list", required: false, field: { label: "行", name: "line", widget: "string" } }
 
   - name: "recruit"
     label: "求人情報"

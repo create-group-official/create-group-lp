@@ -13,7 +13,14 @@
       "official_url": "https://www.host2.jp/shop/create/",
       "photo": "LP_素材/store_create_2026-10.jpg",
       "logo": "LP_素材/logo_create_group.png",
-      "logo_alt": "CREATE GROUP"
+      "logo_alt": "CREATE GROUP",
+      "access": "地下鉄 栄駅から徒歩5〜10分",
+      "first_visit": [
+        "初回料金：通常席 1,000円／セントラル 6,000円／VIP 10,000円",
+        "焼酎とソフトドリンクの飲み放題・サービス料と消費税込み",
+        "満卓時は90分",
+        "初回は顔写真付きの身分証を確認します"
+      ]
     },
     {
       "id": "plus",
@@ -28,7 +35,14 @@
       "official_url": "https://www.host2.jp/shop/createplus/",
       "photo": "LP_素材/store_createplus_2026-10.jpg",
       "logo": "LP_素材/logo_create_plus.png",
-      "logo_alt": "CREATE PLUS"
+      "logo_alt": "CREATE PLUS",
+      "access": "地下鉄 栄駅から徒歩5〜10分",
+      "first_visit": [
+        "初回料金：指名なし 1,000円／指名あり 3,000円（いずれもフリータイム）",
+        "焼酎の飲み放題・サービス料と消費税込み",
+        "満卓時は指名なし60分・指名あり90分",
+        "初回は顔写真付きの身分証を確認します"
+      ]
     }
   ]
 }

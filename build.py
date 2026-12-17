@@ -161,7 +161,7 @@ def render_shops_teaser(shops):
     for s in shops:
         plus_cls = " emblem-logo--plus" if s["id"] == "plus" else ""
         cards.append(
-            f'<a class="store-card store-card--rich" href="{esc(s["official_url"])}" target="_blank" rel="noopener">\n'
+            '<a class="store-card store-card--rich" href="shoplist.html">\n'
             f'        <div class="store-photo store-photo--{esc(s["id"])}">\n'
             f'          <img src="{esc(s["photo"])}" alt="{esc(s["name"])} 店舗イメージ" loading="lazy">\n'
             '          <div class="store-photo-grad"></div>\n'
@@ -179,6 +179,17 @@ def render_shops_teaser(shops):
             '      </a>'
         )
     return "\n      ".join(cards)
+
+
+def render_shop_extra_rows(s):
+    """店舗一覧だけに出す行（アクセス・初回のご案内）。項目が空なら出さない（2026-12-17 SEO監査）"""
+    rows = ""
+    if not _blank(s.get("access")):
+        rows += f'          <div><dt>Access</dt><dd>{esc(s["access"])}</dd></div>\n'
+    lines = [x for x in (s.get("first_visit") or []) if not _blank(x)]
+    if lines:
+        rows += '          <div><dt>First</dt><dd>' + '<br>'.join(esc(x) for x in lines) + '</dd></div>\n'
+    return rows
 
 
 def render_shops_full(shops):
@@ -200,8 +211,9 @@ def render_shops_full(shops):
             f'          <div><dt>Open</dt><dd>{esc(s["hours"])}</dd></div>\n'
             f'          <div><dt>Tel</dt><dd><a href="tel:{esc(s["tel_href"])}">{esc(s["tel"])}</a></dd></div>\n'
             f'          <div><dt>Address</dt><dd>{esc(s["address"])}</dd></div>\n'
+            f'{render_shop_extra_rows(s)}'
             '        </dl>\n'
-            f'        <a class="btn btn--sm" href="{esc(s["official_url"])}" target="_blank" rel="noopener">Official Site</a>\n'
+            f'        <a class="btn btn--sm" href="{esc(s["official_url"])}" target="_blank" rel="noopener">スタッフ・料金（ホスホス）</a>\n'
             '      </div>'
         )
     return "\n      ".join(cards)
