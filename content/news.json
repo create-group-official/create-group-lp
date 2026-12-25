@@ -1,3 +1,20 @@
 {
-  "items": []
+  "items": [
+    {
+      "date": "2026-12-25",
+      "when": "2027年1月より",
+      "title": "価格改定のお知らせ",
+      "link": "LP_素材/notice_price_2027.png"
+    },
+    {
+      "date": "2026-12-25",
+      "when": "2027年2月",
+      "title": "CREATE PLUS 拡大移転"
+    },
+    {
+      "date": "2026-12-25",
+      "when": "2027年4月",
+      "title": "CREATE ESCORT Open決定"
+    }
+  ]
 }

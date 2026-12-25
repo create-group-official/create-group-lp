@@ -30,6 +30,7 @@ collections:
             summary: "{{title}}（{{date}}）"
             fields:
               - { label: "日付", name: "date", widget: "datetime", type: "date", format: "YYYY-MM-DD" }
+              - { label: "時期（任意）", name: "when", widget: "string", required: false, hint: "「2027年4月」のように書くと、日付の代わりに出ます" }
               - { label: "タイトル", name: "title", widget: "string" }
               - { label: "本文", name: "body", widget: "text", required: false }
               - { label: "リンク先URL（任意）", name: "link", widget: "string", required: false }

@@ -121,17 +121,18 @@ def render_news(news):
         )
     items = []
     for n in news:
-        title = esc(n.get("title", ""))
-        heading = f'<a href="{esc(n["link"])}" target="_blank" rel="noopener">{title}</a>' if n.get("link") else title
-        items.append(
-            '<article class="news-item">\n'
-            f'        <time>{esc(n.get("date", ""))}</time>\n'
-            f'        <h3>{heading}</h3>\n'
-            f'        <p>{esc(n.get("body", ""))}</p>\n'
-            '      </article>'
-        )
+        # when＝「2027年4月」のような予定の時期。無ければ日付を出す
+        when = n.get("when") or (n.get("date") or "").replace("-", ".")
+        inner = [f'<p class="news-when">{esc(when)}</p>'] if when else []
+        inner.append(f'<h3>{esc(n.get("title", ""))}</h3>')
+        if n.get("body"):
+            inner.append(f'<p class="news-body">{esc(n["body"])}</p>')
+        if n.get("link"):
+            inner.append('<p class="news-more">詳細はこちら</p>')
+            inner = [f'<a href="{esc(n["link"])}" target="_blank" rel="noopener">', *inner, "</a>"]
+        items.append('<article class="news-item">\n        ' + "\n        ".join(inner) + "\n      </article>")
     return (
-        '<div class="inner chapter reveal">\n'
+        '<div class="inner reveal">\n'
         '    <div class="news-list">\n      ' + "\n      ".join(items) + '\n    </div>\n'
         '  </div>'
     )
