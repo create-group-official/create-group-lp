@@ -97,7 +97,9 @@ def render_links_recruit_cta(links, recruit):
         employer_html = f'\n    <p class="recruit-employer">募集主　{esc(recruit["employer"])}{addr_line}</p>'
     return (
         '<div class="cta-row reveal">\n'
-        f'      <a class="btn" href="{esc(links["line_entry"])}" target="_blank" rel="noopener">Entry ／ 応募する</a>\n'
+        '      <p class="cta-to">応募・ご相談は<br><strong>CREATE GROUP 人事担当</strong>まで</p>\n'
+        f'      <a class="btn" href="{esc(links["line_entry"])}" target="_blank" rel="noopener">LINEで応募する</a>\n'
+        '      <p class="cta-note">押すと、人事担当者のLINEが開きます</p>\n'
         f'    </div>{employer_html}'
     )
 

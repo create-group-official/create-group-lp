@@ -866,6 +866,9 @@ a.store-card:hover{border-color:var(--gold-soft);}
 
 /* ===== CTA ===== */
 .cta-row{text-align:center;margin-top:3rem;}
+.cta-to{margin-bottom:1.5rem;font-size:.86rem;letter-spacing:.1em;line-height:2;color:#e2e2e2;}
+.cta-to strong{font-weight:500;font-size:1.12rem;color:#fff;}
+.cta-note{margin-top:1.1rem;font-size:.78rem;letter-spacing:.08em;color:#c4c4c4;}
 .page-h1{margin:0 auto 3rem;text-align:center;font-weight:300;font-size:1rem;letter-spacing:.2em;line-height:2;color:#e2e2e2;}
 .trial-link{margin-top:2.4rem;text-align:center;font-size:.82rem;letter-spacing:.08em;}
 .trial-link a{color:#e2e2e2;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:.2em;}
