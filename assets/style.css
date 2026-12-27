@@ -1257,6 +1257,8 @@ body.subpage main > section:first-child{
   text-shadow:none;
 }
 .recruit .chapter-en em{background-image:var(--rose);display:inline-block;white-space:nowrap;}
+/* 文字に色を流す範囲は箱の高さまで。行間1.04だと Ceiling の g の下が切れるので、箱だけ下に広げて同じ分を戻す */
+.recruit .chapter-en em{padding-bottom:.24em;margin-bottom:-.24em;}
 
 /* --- 小見出し：字間を広げ、下に銅の罫線 --- */
 .chapter-no{
