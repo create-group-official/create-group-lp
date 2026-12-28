@@ -570,8 +570,10 @@ footer .emblem,footer .logotype,footer .sns,footer .copyright{position:relative;
   display:block;
   color:inherit;text-decoration:none;
 }
-.gallery-teaser .plate{margin-bottom:0;transition:transform .5s ease;}
-.gallery-teaser:hover .plate{transform:scale(1.02);}
+/* 写真の枠ごと拡大すると上の見出し Gallery の y にかぶるので、枠の中の写真だけ拡大する */
+.gallery .gallery-teaser .plate{margin-bottom:0;overflow:hidden;}
+.gallery-teaser .plate img{transition:transform .5s ease;}
+.gallery-teaser:hover .plate img{transform:scale(1.02);}
 .gallery-teaser .chapter-en{transition:opacity .3s;}
 .gallery-teaser:hover .chapter-en{opacity:.85;}
 .slider-wrap{margin-top:0;}
